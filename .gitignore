@@ -1,0 +1,22 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+terraform.tfvars
+override.tf
+override.tf.json
+.terraform.lock.hcl
+
+# Local secrets
+.env
+
+# Database dumps produced by backup.sh
+backups/*.sql.gz
+backups/*.sql
+
+# OS / editor noise
+.DS_Store
+*.swp

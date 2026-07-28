@@ -1,0 +1,11 @@
+# Copy this file to terraform.tfvars and fill in real values.
+# terraform.tfvars is in .gitignore on purpose - never commit real secrets.
+# In a real setup, prefer pulling db_password from AWS Secrets Manager
+# or a CI/CD secret store instead of a local file.
+
+aws_region   = "ap-south-1"
+project_name = "hotel-booking"
+environment  = "prod"
+
+db_username = "app_admin"
+db_password = "change-me-use-a-secrets-manager-in-real-life"

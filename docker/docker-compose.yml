@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hotel-booking-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hotel_bookings
+      POSTGRES_USER: app_admin
+      POSTGRES_PASSWORD: local_dev_password
+    ports:
+      # host:container - connect locally with psql -h localhost -p 5433
+      - "5433:5432"
+    volumes:
+      # Named volume so data survives container restarts
+      - db_data:/var/lib/postgresql/data
+      # Migration files run automatically the first time the container
+      # starts with an empty data directory (alphabetical order).
+      # Seed data is intentionally NOT auto-run here - it's loaded with an
+      # explicit psql command (see README) so you can re-seed on demand
+      # without wiping and recreating the container.
+      - ../sql/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_admin -d hotel_bookings"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db_data:
